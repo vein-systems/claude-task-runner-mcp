@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "claude-task-runner-mcp"
+version = "0.1.0"
+description = "MCP server to launch non-interactive Claude Code sessions via tmux and signal completion via sentinel files"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "vein-system" }]
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=1.27.0",
+]
+
+[project.scripts]
+claude-task-runner-mcp = "claude_task_runner_mcp.server:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/claude_task_runner_mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+    "mypy>=1.0",
+]
